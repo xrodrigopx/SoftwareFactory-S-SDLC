@@ -1,0 +1,6 @@
+# Los lanzadores y scripts son bash/Python: siempre con finales de línea LF,
+# también al clonar en Windows (con CRLF, bash falla con "$'\r': command not found").
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.png binary
+*.jpg binary

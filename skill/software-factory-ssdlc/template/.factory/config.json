@@ -1,0 +1,205 @@
+{
+  "language": "es",
+  "base_branch": "main",
+  "branch": {
+    "pattern": "feature/{ticket}-{slug}",
+    "regex": "",
+    "protected": [
+      "main",
+      "master",
+      "develop",
+      "release/*"
+    ],
+    "notes": "El instalador completa esto con la convención real del proyecto."
+  },
+  "commit": {
+    "convention": "conventional",
+    "template": "{type}({scope}): {summary}",
+    "notes": "El instalador completa esto con la convención real del proyecto (prefijo de ticket, idioma, etc.)."
+  },
+  "pr": {
+    "target": "",
+    "notes": "Rama destino del PR. Vacío = base_branch."
+  },
+  "business_doc": ".factory/negocio/reglas.md",
+  "docs": {
+    "mode": "private",
+    "dir": "docs/factory"
+  },
+  "worktrees_dir": "../{repo}-factory-worktrees",
+  "concurrency": 1,
+  "max_rounds": 2,
+  "agents": {
+    "planner": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "intake": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "spec-writer": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "builder": {
+      "model": "sonnet",
+      "effort": "medium"
+    },
+    "reviewer-code": {
+      "model": "sonnet",
+      "effort": "medium"
+    },
+    "reviewer-security": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "reviewer-ux": {
+      "model": "sonnet",
+      "effort": "medium"
+    },
+    "reviewer-ui": {
+      "model": "sonnet",
+      "effort": "medium"
+    },
+    "approver": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "documenter": {
+      "model": "sonnet",
+      "effort": "medium"
+    }
+  },
+  "routing": {
+    "low": [
+      "code"
+    ],
+    "medium": [
+      "code"
+    ],
+    "high": [
+      "code",
+      "security"
+    ]
+  },
+  "surface_reviewers": {
+    "ui": {
+      "low": [
+        "ui"
+      ],
+      "medium": [
+        "ux",
+        "ui"
+      ],
+      "high": [
+        "ux",
+        "ui"
+      ]
+    },
+    "security": [
+      "security"
+    ]
+  },
+  "security_always": false,
+  "auto_approve": {
+    "enabled": true,
+    "max_risk": "low",
+    "sensitive_paths": [
+      ".github/",
+      ".gitlab-ci.yml",
+      "Jenkinsfile",
+      "Dockerfile*",
+      "docker-compose*",
+      "*.tf",
+      "migrations/",
+      "db/migrate/",
+      ".env*",
+      "*.pem",
+      "*.key"
+    ],
+    "dependency_files": [
+      "package.json",
+      "package-lock.json",
+      "yarn.lock",
+      "pnpm-lock.yaml",
+      "requirements*.txt",
+      "pyproject.toml",
+      "poetry.lock",
+      "uv.lock",
+      "Pipfile*",
+      "go.mod",
+      "go.sum",
+      "Cargo.toml",
+      "Cargo.lock",
+      "pom.xml",
+      "build.gradle*",
+      "Gemfile*",
+      "composer.json",
+      "composer.lock",
+      "*.csproj"
+    ],
+    "notes": "Agrega a sensitive_paths las zonas que el desarrollador siempre quiere ver (auth, pagos, permisos...)."
+  },
+  "sast": {
+    "runner": "docker",
+    "image": "",
+    "image_name": "",
+    "scope": "job",
+    "languages": [],
+    "min_rules_per_language": 20,
+    "block_severities": [
+      "ERROR",
+      "CRITICAL",
+      "HIGH"
+    ],
+    "rule_timeout_s": 30,
+    "exclude": [
+      "*.md",
+      "*.lock",
+      "package-lock.json",
+      "*.min.js"
+    ]
+  },
+  "graph": {
+    "enabled": true,
+    "runner": "native",
+    "image": "",
+    "image_name": "",
+    "version": "",
+    "exclude": []
+  },
+  "protect_foreign": {
+    "other_authors_in_branch": true,
+    "preexisting_uncommitted": true
+  },
+  "protected_paths": [],
+  "private_paths": [
+    "CLAUDE.md",
+    "CLAUDE.local.md",
+    ".claude/settings.local.json",
+    ".claude/agents/factory-*",
+    ".claude/skills/factory/"
+  ],
+  "local_ignore": [],
+  "ports": {
+    "base": 5100,
+    "step": 10
+  },
+  "prices_usd_per_mtok": {
+    "claude-opus-5-5": {
+      "input": 4.0,
+      "output": 20.0,
+      "cache_write_5m": 5.0,
+      "cache_write_1h": 8.0,
+      "cache_read": 0.2
+    },
+    "claude-sonnet-5-5": {
+      "input": 2.0,
+      "output": 10.0,
+      "cache_write_5m": 2.5,
+      "cache_write_1h": 4.0,
+      "cache_read": 0.2
+    }
+  }
+}

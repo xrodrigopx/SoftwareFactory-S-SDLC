@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Lanza .factory/lib/job.py con el Python del equipo (macOS, Linux o Windows con Git Bash).
+source "$(dirname "${BASH_SOURCE[0]}")/_python.sh" && exec "${FACTORY_PY[@]}" "$FACTORY_LIB/job.py" "$@"
